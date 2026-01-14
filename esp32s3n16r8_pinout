@@ -1,0 +1,152 @@
+# ESP32-S3-DevKitC-1 (N16R8) Master Pinout
+**Board Variant:** ESP32-S3-WROOM-1-N16R8 (Octal PSRAM)
+**Project:** TI-84 Clone Calculator
+
+---
+
+### ⚠️ THE DANGER ZONE (Do Not Use)
+These pins are physically on the board but are electrically connected to the internal **8MB Octal RAM**. Using them as GPIOs will crash the CPU.
+
+| Pin | Function | Status | Logic / Bus |
+| :--- | :--- | :--- | :--- |
+| **35** | `GPIO35` | ⛔ **FORBIDDEN** | [SPIIO6](#spi) / [FSPID](#fspi) / [SUBSPID](#subspi) |
+| **36** | `GPIO36` | ⛔ **FORBIDDEN** | [SPIIO7](#spi) / [FSPICLK](#fspi) / [SUBSPICLK](#subspi) |
+| **37** | `GPIO37` | ⛔ **FORBIDDEN** | [SPIDOS](#spi) / [FSPIO](#fspi) / [SUBSPIO](#subspi) |
+
+---
+
+### 🖥️ Display Interface (SPI)
+*Current Driver: `TFT_eSPI` (ILI9341)*
+
+| Pin | Function | Description | Wiring Color |
+| :--- | :--- | :--- | :--- |
+| **15** | [GPIO15](#gpio) | **CS** (Chip Select) / [RTC](#rtc) / [U0RTS](#uart) / [ADC2_4](#adc) / [XTAL_32K_P](#xtal) | 🟠 Orange |
+| **17** | [GPIO17](#gpio) | **MOSI** (Data Out) / [RTC](#rtc) / [U1TXD](#uart) / [ADC2_6](#adc) | 🟢 Green |
+| **18** | [GPIO18](#gpio) | **SCK** (Clock) / [RTC](#rtc) / [U1RXD](#uart) / [ADC2_7](#adc) / [CLK_OUT3](#clk) | 🟡 Yellow |
+| **16** | [GPIO16](#gpio) | **MISO** (Data In) / [RTC](#rtc) / [U0CTS](#uart) / [ADC2_5](#adc) / [XTAL_32K_N](#xtal) | 🔵 Blue |
+| **4** | [GPIO4](#gpio) | **DC** (Data/Cmd) / [RTC](#rtc) / [TOUCH4](#touch) / [ADC1_3](#adc) | ⚪ White |
+| **5** | [GPIO5](#gpio) | **RST** (Reset) / [RTC](#rtc) / [TOUCH5](#touch) / [ADC1_4](#adc) | 🟣 Purple |
+
+---
+
+### ⌨️ Keypad Matrix (8x8 Capable)
+*Current Config: 4x4 Matrix*
+
+| Pin | Matrix Function | Pin Capabilities |
+| :--- | :--- | :--- |
+| **6** | **Row 0** | [GPIO6](#gpio) / [RTC](#rtc) / [TOUCH6](#touch) / [ADC1_5](#adc) |
+| **7** | **Row 1** | [GPIO7](#gpio) / [RTC](#rtc) / [TOUCH7](#touch) / [ADC1_6](#adc) |
+| **8** | **Row 2** | [GPIO8](#gpio) / [RTC](#rtc) / [TOUCH8](#touch) / [ADC1_7](#adc) |
+| **9** | **Row 3** | [GPIO9](#gpio) / [RTC](#rtc) / [TOUCH9](#touch) / [ADC1_8](#adc) / [SUBSPIHD](#subspi) / [FSPIHD](#fspi) |
+| **10** | **Col 0** | [GPIO10](#gpio) / [RTC](#rtc) / [TOUCH10](#touch) / [ADC1_9](#adc) / [FSPIIO4](#fspi) / [SUBSPICSO](#subspi) |
+| **11** | **Col 1** | [GPIO11](#gpio) / [RTC](#rtc) / [TOUCH11](#touch) / [ADC2_0](#adc) / [FSPIIO5](#fspi) / [SUBSPID](#subspi) |
+| **12** | **Col 2** | [GPIO12](#gpio) / [RTC](#rtc) / [TOUCH12](#touch) / [ADC2_1](#adc) / [FSPIIO6](#fspi) / [SUBSPICLK](#subspi) |
+| **13** | **Col 3** | [GPIO13](#gpio) / [RTC](#rtc) / [TOUCH13](#touch) / [ADC2_2](#adc) / [FSPIIO7](#fspi) / [SUBSPIO](#subspi) |
+
+---
+
+### 🔌 Expansion & Safe GPIOs
+*Available for SD Cards, Battery Monitors, or extra buttons.*
+
+| Pin | Recommended Use | Pin Capabilities |
+| :--- | :--- | :--- |
+| **38** | **Extra Button** | [GPIO38](#gpio) / [FSPIWP](#fspi) / [SUBSPIWP](#subspi) |
+| **14** | **SD Card CS** | [GPIO14](#gpio) / [RTC](#rtc) / [TOUCH14](#touch) / [ADC2_3](#adc) / [FSPIDOS](#fspi) |
+| **21** | **I2C SDA** | [GPIO21](#gpio) / [RTC](#rtc) |
+| **47** | **User LED** | [GPIO47](#gpio) / [SPICLK_P](#spi) / [RGB_LED](#rgb) |
+| **48** | **User LED** | [GPIO48](#gpio) / [SPICLK_N](#spi) |
+
+---
+
+### 🛠️ System, Debug & JTAG
+*System use only. Avoid using for general IO if possible.*
+
+| Pin | Function | Additional Capabilities |
+| :--- | :--- | :--- |
+| **43** | **TX** | [U0TXD](#uart) / [GPIO43](#gpio) / [CLK_OUT1](#clk) |
+| **44** | **RX** | [U0RXD](#uart) / [GPIO44](#gpio) / [CLK_OUT2](#clk) |
+| **0** | **BOOT** | [GPIO0](#gpio) / [BOOT](#boot) |
+| **46** | **LOG** | [GPIO46](#gpio) |
+| **45** | **VSPI** | [GPIO45](#gpio) |
+| **1** | Debug | [GPIO1](#gpio) / [RTC](#rtc) / [TOUCH1](#touch) / [ADC1_0](#adc) |
+| **2** | Debug | [GPIO2](#gpio) / [RTC](#rtc) / [TOUCH2](#touch) / [ADC1_1](#adc) |
+| **3** | [JTAG](#jtag) | [GPIO3](#gpio) / [RTC](#rtc) / [TOUCH3](#touch) / [ADC1_2](#adc) |
+| **39** | [JTAG](#jtag) | [MTCK](#jtag) / [GPIO39](#gpio) / [CLK_OUT3](#clk) / [SUBSPICS1](#subspi) |
+| **40** | [JTAG](#jtag) | [MTDO](#jtag) / [GPIO40](#gpio) / [CLK_OUT2](#clk) |
+| **41** | [JTAG](#jtag) | [MTDI](#jtag) / [GPIO41](#gpio) / [CLK_OUT1](#clk) |
+| **42** | [JTAG](#jtag) | [MTMS](#jtag) / [GPIO42](#gpio) |
+| **19** | [USB](#usb) | [USB_D-](#usb) / [GPIO19](#gpio) / [RTC](#rtc) / [U1RTS](#uart) / [ADC2_8](#adc) / [CLK_OUT2](#clk) |
+| **20** | [USB](#usb) | [USB_D+](#usb) / [GPIO20](#gpio) / [RTC](#rtc) / [U1CTS](#uart) / [ADC2_9](#adc) / [CLK_OUT1](#clk) |
+
+---
+
+### ⚡ Power Rails
+
+| Label | Voltage | Purpose |
+| :--- | :--- | :--- |
+| **5V0** | 5.0V | **Input:** Power from USB. **Output:** To Backlight. |
+| **3V3** | 3.3V | **Output:** Power for Sensors/Chip Logic. |
+| **GND** | 0V | **Common Ground:** Connect ALL device grounds here. |
+| **RST** | -- | **System Reset:** Pull LOW to reboot board. |
+
+---
+
+## 🔑 Acronym Key (Glossary)
+
+<a id="adc"></a>
+**ADC (Analog to Digital Converter)**
+* Pins that can read "gradual" voltage (like a thermometer or potentiometer) instead of just 0 or 1.
+* *Note:* `ADC2` pins cannot be used while WiFi is active. `ADC1` pins are always safe.
+
+<a id="boot"></a>
+**BOOT**
+* System Button. If held LOW while powering on, the chip enters "Download Mode" to accept new firmware. If pressed after boot, it acts as a normal button (GPIO 0).
+
+<a id="clk"></a>
+**CLK_OUT (Clock Output)**
+* Pins capable of outputting a steady square wave clock signal to synchronize other chips.
+
+<a id="fspi"></a>
+**FSPI (Fast SPI)**
+* A specific high-speed SPI bus controller. On your N16R8, this is largely used internally for the Octal RAM.
+
+<a id="gpio"></a>
+**GPIO (General Purpose Input/Output)**
+* A standard pin you can control via code (`digitalWrite` / `digitalRead`).
+
+<a id="jtag"></a>
+**JTAG (Joint Test Action Group)**
+* A hardware debugging interface. `MTCK`, `MTDO`, `MTDI`, `MTMS` are the 4 standard wires used to pause code execution line-by-line using a hardware probe.
+
+<a id="rgb"></a>
+**RGB_LED**
+* Pins connected to the tiny color-changing LED built onto the board.
+
+<a id="rtc"></a>
+**RTC (Real Time Controller)**
+* Pins that can remain active while the rest of the chip is in "Deep Sleep." These can be used to wake the calculator up from sleep mode.
+
+<a id="spi"></a>
+**SPI (Serial Peripheral Interface)**
+* A high-speed 4-wire data protocol. Used for your Screen and RAM. `IO6`, `IO7`, `DOS` are specific data lines for this protocol.
+
+<a id="subspi"></a>
+**SUBSPI**
+* "Sub" SPI bus. An alternate mapping for the SPI controller.
+
+<a id="touch"></a>
+**TOUCH**
+* Pins that can detect capacitive touch (your finger skin) directly without a button.
+
+<a id="uart"></a>
+**UART (Universal Asynchronous Receiver-Transmitter)**
+* The Serial Port. `TX` (Transmit) sends text to your computer. `RX` (Receive) listens for text.
+* `RTS` (Request to Send) and `CTS` (Clear to Send) are flow-control pins for this protocol.
+
+<a id="usb"></a>
+**USB_D+ / USB_D-**
+* The native USB data lines. This allows the ESP32 to act like a keyboard, mouse, or flash drive when plugged into a PC.
+
+<a id="xtal"></a>
+**XTAL_32K**
+* Pins where you *could* connect an external 32kHz crystal oscillator for precise timekeeping (like a watch).
